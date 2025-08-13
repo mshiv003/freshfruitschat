@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshChat Fruits — Stay Fresh, Stay Fruity!</title>
+  <meta name="description" content="Order fresh, healthy fruits on WhatsApp with free delivery, hygienic packing, and affordable combos. Serving your city." />
+  <style>
+    :root{
+      --bg:#fffef8; /* warm off-white */
+      --text:#1a1a1a;
+      --muted:#4b5563;
+      --brand:#16a34a; /* green */
+      --brand-2:#ef4444; /* red */
+      --brand-3:#f59e0b; /* yellow */
+      --card:#ffffff;
+      --ring: rgba(16,185,129,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px, 92%);margin-inline:auto}
+    .nav{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid #eee}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand-emoji{font-size:1.35rem}
+    .brand-text{font-size:1.05rem}
+    .menu{display:flex;gap:.6rem;flex-wrap:wrap}
+    .menu a{padding:.5rem .75rem;border-radius:999px;font-weight:600}
+    .menu a.active{background:linear-gradient(90deg,var(--brand) 0%, var(--brand-3) 100%);color:white}
+    .menu a:not(.active):hover{background:#f3f4f6}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:2.2rem 0}
+    @media (max-width: 860px){.hero{grid-template-columns:1fr;}}
+    .badge-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border-radius:999px;font-size:.85rem;border:1px solid #e5e7eb;background:white}
+    .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-radius:14px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--brand) 0%, var(--brand-2) 100%);color:white;box-shadow:0 10px 20px rgba(16,185,129,.25)}
+    .btn-ghost{background:white;border:1px solid #e5e7eb}
+
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media (max-width: 960px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.card-grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid #eee;border-radius:20px;padding:1rem;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+    .card h3{margin:.2rem 0 .4rem 0}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .6rem;border-radius:999px;background:#f1f5f9;font-weight:700;font-size:.8rem;margin-bottom:.6rem}
+
+    .section{padding:2.2rem 0}
+    .section h2{font-size:1.6rem;margin:0 0 1rem 0}
+
+    .offer{background:linear-gradient(90deg, var(--brand-3) 0%, #fde68a 100%);border-radius:22px;padding:1rem;border:1px dashed #92400e}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    @media (max-width: 960px){.steps{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 560px){.steps{grid-template-columns:1fr}}
+
+    .why-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+    @media (max-width: 640px){.why-list{grid-template-columns:1fr}}
+
+    .footer{margin-top:2rem;padding:1.2rem 0;border-top:1px solid #eee;color:var(--muted);font-size:.95rem}
+
+    /* Hash-routing visibility */
+    [data-route]{display:none}
+    [data-route].active{display:block}
+
+    /* Simple image stand-ins using gradients to avoid external assets */
+    .fruit-blob{aspect-ratio:4/3;border-radius:20px;background:radial-gradient(circle at 20% 20%, #fde047, transparent 40%), radial-gradient(circle at 80% 30%, #f87171, transparent 40%), radial-gradient(circle at 50% 80%, #34d399, transparent 40%), #fff;border:1px solid #eee}
+
+    .pay-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+    .pay-badge{border:1px solid #e5e7eb;border-radius:10px;padding:.35rem .6rem;background:#fff}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🍎</span>
+        <span class="brand-text">FreshChat Fruits</span>
+      </div>
+      <nav class="menu" aria-label="Main Navigation">
+        <a href="#home" data-link>Home</a>
+        <a href="#offerings" data-link>What We Offer</a>
+        <a href="#first-offer" data-link>First Order Offer</a>
+        <a href="#how-to-order" data-link>How to Order</a>
+        <a href="#why-us" data-link>Why Choose Us</a>
+        <a href="#contact" data-link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="section" data-route>
+      <div class="hero">
+        <div>
+          <div class="pill">Stay Fresh, Stay Fruity! 🥝</div>
+          <h1 style="font-size:2.1rem;margin:.2rem 0 .6rem 0;">Order Fresh, Healthy Fruits on WhatsApp</h1>
+          <p style="color:var(--muted);max-width:60ch">Delivered to your doorstep — <strong>Free Delivery</strong>, <strong>Farm-Fresh</strong>, and <strong>Hand-Picked Daily</strong>. Serving <span id="citySpan">[Your City / Area Name]</span>.</p>
+          <div class="badge-row" role="list">
+            <span class="badge" role="listitem">🚚 Free Delivery</span>
+            <span class="badge" role="listitem">🌿 Farm-Fresh</span>
+            <span class="badge" role="listitem">💯 Hand-Picked Daily</span>
+          </div>
+          <div class="cta">
+            <a id="waBtn1" class="btn btn-primary" href="https://wa.me/917506653504?text=Hi%20FreshChat%20Fruits!%20I%20want%20to%20order%20fruits." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+            <a class="btn btn-ghost" href="#how-to-order" data-link>See How it Works ➜</a>
+          </div>
+        </div>
+        <div class="fruit-blob" aria-hidden="true" title="Fresh fruit collage"></div>
+      </div>
+    </section>
+
+    <!-- WHAT WE OFFER -->
+    <section id="offerings" class="section" data-route>
+      <h2>What We Offer 🛒</h2>
+      <div class="card-grid">
+        <article class="card"><h3>✅ Seasonal Fruit Packs</h3><p>Curated boxes with in-season goodness for maximum taste & nutrition.</p></article>
+        <article class="card"><h3>✅ Exotic & Imported Fruits</h3><p>From blueberries to dragon fruit — premium, fresh, and delicious.</p></article>
+        <article class="card"><h3>✅ Pre-Cut Fruit Boxes</h3><p>Ready-to-eat hygienic packs for office, kids, or workouts.</p></article>
+        <article class="card"><h3>✅ Customizable Combo Packs</h3><p>Build your own fruit combos the way you like them.</p></article>
+        <article class="card"><h3>✅ Weekly & Monthly Subscriptions</h3><p>Never run out of fruits — doorstep delivery on your schedule.</p></article>
+        <article class="card"><span class="pill">Bonus 🎁</span><h3>First Order Perk</h3><p>Use code <strong>FRUIT10</strong> to get 10% OFF + a FREE banana!</p></article>
+      </div>
+    </section>
+
+    <!-- FIRST ORDER OFFER -->
+    <section id="first-offer" class="section" data-route>
+      <h2>First Order Offer 🎁</h2>
+      <div class="offer">
+        <h3 style="margin:.2rem 0">Get <strong>10% OFF</strong> + a <strong>FREE Banana 🍌</strong></h3>
+        <p style="margin:.3rem 0 .6rem 0;color:#78350f">Use code: <strong>FRUIT10</strong> at checkout on WhatsApp.</p>
+        <a id="waBtn2" class="btn btn-primary" href="https://wa.me/917506653504?text=Hi!%20I%20want%20to%20use%20code%20FRUIT10%20for%20my%20first%20order." target="_blank" rel="noopener">Redeem on WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- HOW TO ORDER -->
+    <section id="how-to-order" class="section" data-route>
+      <h2>How to Order 💬</h2>
+      <div class="steps">
+        <div class="card"><h3>1) Save Our Number 📱</h3><p>Add <strong>+91 75066 53504</strong> to your contacts.</p></div>
+        <div class="card"><h3>2) Send “Hi” on WhatsApp</h3><p>Say hello and we’ll share today’s fresh menu.</p></div>
+        <div class="card"><h3>3) Place Your Order</h3><p>Choose packs or combos — we confirm instantly.</p></div>
+        <div class="card"><h3>4) Fast Delivery</h3><p>Get fruits at your doorstep in just a few hours!</p></div>
+      </div>
+      <div class="cta"><a id="waBtn3" class="btn btn-primary" href="https://wa.me/917506653504?text=Hi%20FreshChat%20Fruits!" target="_blank" rel="noopener">Open WhatsApp Now</a></div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us" class="section" data-route>
+      <h2>Why Choose Us 💚</h2>
+      <div class="why-list">
+        <div class="card">🍓 Fresh fruits delivered daily from local markets</div>
+        <div class="card">🧴 Hygienic packing & zero-contact delivery</div>
+        <div class="card">💰 Affordable combo deals & great quality</div>
+        <div class="card">😊 100+ happy customers and growing</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" data-route>
+      <h2>Contact & Service Area 📞</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Call / WhatsApp</h3>
+          <p><strong>+91 75066 53504</strong></p>
+          <p><a id="waBtn4" class="btn btn-primary" href="https://wa.me/917506653504?text=Hi%20FreshChat%20Fruits!%20Need%20today's%20menu." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+        </div>
+        <div class="card">
+          <h3>Serving Area</h3>
+          <p id="cityText">[Your City / Area Name]</p>
+          <div class="pay-badges" aria-label="Payment methods accepted">
+            <span class="pay-badge">📦 COD</span>
+            <span class="pay-badge">💳 UPI</span>
+            <span class="pay-badge">🪙 Online</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Social</h3>
+          <p>Instagram: <a href="https://instagram.com/FreshChatFruits" target="_blank" rel="noopener">@FreshChatFruits</a></p>
+          <p>Email: <a href="mailto:hello@freshchatfruits.example">hello@freshchatfruits.example</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container" style="display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
+        <div>© <span id="year"></span> FreshChat Fruits · Slogan: <strong>Stay Fresh, Stay Fruity!</strong></div>
+        <div>Made with ❤️ · Free Delivery · Hand-Picked Daily</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ======= Simple hash router (works inside Google Sites iframe) =======
+    const routes = Array.from(document.querySelectorAll('[data-route]'));
+    const links = Array.from(document.querySelectorAll('[data-link]'));
+
+    function setActive(hash){
+      const target = (hash || '#home').toLowerCase();
+      routes.forEach(s => s.classList.toggle('active', '#' + s.id === target));
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href').toLowerCase() === target));
+      if(location.hash !== target) history.replaceState(null, '', target);
+    }
+    window.addEventListener('hashchange', ()=> setActive(location.hash));
+    setActive(location.hash || '#home');
+
+    // ======= Quick personalization =======
+    const SITE = {
+      city: '[Your City / Area Name]',
+      phone: '+91 75066 53504', // display only
+      waNumber: '917506653504'  // WhatsApp link (no +)
+    };
+
+    // Inject city name
+    document.getElementById('citySpan').textContent = SITE.city;
+    document.getElementById('cityText').textContent = SITE.city;
+
+    // Update WhatsApp links if phone changes later
+    const waLinks = ['waBtn1','waBtn2','waBtn3','waBtn4'];
+    waLinks.forEach(id => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      const u = new URL(el.href);
+      u.pathname = '/'+SITE.waNumber;
+      el.href = u.toString();
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
